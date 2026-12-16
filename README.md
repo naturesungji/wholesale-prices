@@ -27,7 +27,7 @@ https://raw.githubusercontent.com/naturesungji/wholesale-prices/main/vendors.jso
 
 ```json
 {
-  "updated_at": "2026-12-16T15:08:27+09:00",
+  "updated_at": "2026-12-16T15:11:45+09:00",
   "source_date": "2026-12-16",
   "vendor_count": 98,
   "total_count": 57627,
@@ -77,7 +77,7 @@ https://raw.githubusercontent.com/naturesungji/wholesale-prices/main/vendors.jso
 
 ```json
 {
-  "updated_at": "2026-12-16T15:08:27+09:00",
+  "updated_at": "2026-12-16T15:11:45+09:00",
   "source_date": "2026-12-16",
   "vendor_count": 129,
   "collected_count": 98,
