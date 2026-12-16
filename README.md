@@ -1,19 +1,19 @@
 # 위탁판매 도매처 최신 단가 데이터 (wholesale-prices)
 
-자연성지가 위탁판매(드롭배송) 공급처 97곳에서 수집한 상품 단가를 **JSON 으로 바로 불러 쓸 수 있게** 정리한 공개 저장소입니다.
+자연성지가 위탁판매(드롭배송) 공급처 98곳에서 수집한 상품 단가를 **JSON 으로 바로 불러 쓸 수 있게** 정리한 공개 저장소입니다.
 HTML 프로그램(예: `SELLER_AUTO`)에서 `fetch()` 한 줄로 최신 단가표를 읽어 갈 수 있습니다.
 
 - 자료 기준일: **2026-12-16**
-- 유효 데이터: **55,058행** / 수집 완료 공급처 **97곳** (북마크 134개 중 수집 완료분)
+- 유효 데이터: **57,627행** / 수집 완료 공급처 **98곳** (북마크 134개 중 수집 완료분)
 - 갱신 방식: 새 엑셀이 나오면 아래 [다시 내보내기](#다시-내보내기) 스크립트를 실행해 덮어쓰기
 
 ## Raw URL (프로그램에서 바로 불러오기)
 
 | 파일 | 내용 | 크기 | 행 수 |
 |---|---|---|---|
-| [`latest_prices.json`](https://raw.githubusercontent.com/naturesungji/wholesale-prices/main/latest_prices.json) | 전체 유효 단가 | 약 23.4 MB | 55,058 |
-| [`top13_prices.json`](https://raw.githubusercontent.com/naturesungji/wholesale-prices/main/top13_prices.json) | 13대 품목만 (경량) | 약 7.6 MB | 17,802 |
-| [`vendors.json`](https://raw.githubusercontent.com/naturesungji/wholesale-prices/main/vendors.json) | 공급처 목록·요약 | 약 45 KB | 129곳 |
+| [`latest_prices.json`](https://raw.githubusercontent.com/naturesungji/wholesale-prices/main/latest_prices.json) | 전체 유효 단가 | 약 25.0 MB | 57,627 |
+| [`top13_prices.json`](https://raw.githubusercontent.com/naturesungji/wholesale-prices/main/top13_prices.json) | 13대 품목만 (경량) | 약 8.1 MB | 18,644 |
+| [`vendors.json`](https://raw.githubusercontent.com/naturesungji/wholesale-prices/main/vendors.json) | 공급처 목록·요약 | 약 50 KB | 129곳 |
 
 ```
 https://raw.githubusercontent.com/naturesungji/wholesale-prices/main/latest_prices.json
@@ -27,10 +27,10 @@ https://raw.githubusercontent.com/naturesungji/wholesale-prices/main/vendors.jso
 
 ```json
 {
-  "updated_at": "2026-12-16T14:28:51+09:00",
+  "updated_at": "2026-12-16T15:08:27+09:00",
   "source_date": "2026-12-16",
-  "vendor_count": 97,
-  "total_count": 55058,
+  "vendor_count": 98,
+  "total_count": 57627,
   "items": [
     {
       "cat": "사과",
@@ -77,11 +77,11 @@ https://raw.githubusercontent.com/naturesungji/wholesale-prices/main/vendors.jso
 
 ```json
 {
-  "updated_at": "2026-12-16T14:28:51+09:00",
+  "updated_at": "2026-12-16T15:08:27+09:00",
   "source_date": "2026-12-16",
   "vendor_count": 129,
-  "collected_count": 97,
-  "rows_used": 55058,
+  "collected_count": 98,
+  "rows_used": 57627,
   "vendors": [
     {
       "no": 1,
@@ -104,7 +104,7 @@ https://raw.githubusercontent.com/naturesungji/wholesale-prices/main/vendors.jso
 }
 ```
 
-`status`가 `수집완료` 가 아닌 공급처(승인대기·계정필요·만료·미지원·참고)도 목록에 남아 있습니다. 단가 행은 `수집완료` 97곳에서만 나옵니다.
+`status`가 `수집완료` 가 아닌 공급처(승인대기·계정필요·만료·미지원·참고)도 목록에 남아 있습니다. 단가 행은 `수집완료` 98곳에서만 나옵니다.
 
 | 키 | 의미 |
 |---|---|
@@ -122,7 +122,7 @@ https://raw.githubusercontent.com/naturesungji/wholesale-prices/main/vendors.jso
 
 사과 · 당근 · 고구마 · 감자 · 오렌지 · 가지 · 오이 · 애호박 · 부추 · 블루베리 · 시래기 · 멸치 · 진미채
 
-`top13_prices.json` 은 위 13개 `cat` 만 모은 파일입니다(17,802행 / 91곳). `cat`(대표품목) 기준으로 잘라낸 것이라 즙·잼·칩 같은 가공품 일부와 중량 표기가 없는 행도 들어 있습니다. kg당 단가로 비교할 때는 `kg != null` 로 걸러 쓰세요. (중량 환산이 가능한 원물만 14,691행으로 추린 별도 자료는 `13대품목_공급처별_최저가_정리_2026-12-16.xlsx` 입니다.)
+`top13_prices.json` 은 위 13개 `cat` 만 모은 파일입니다(18,644행 / 92곳). `cat`(대표품목) 기준으로 잘라낸 것이라 즙·잼·칩 같은 가공품 일부와 중량 표기가 없는 행도 들어 있습니다. kg당 단가로 비교할 때는 `kg != null` 로 걸러 쓰세요. (중량 환산이 가능한 판매중 원물 14,903행을 추린 별도 자료는 `13대품목_공급처별_최저가_정리_2026-12-16.xlsx` 입니다.)
 
 ## 금액 계산 기준
 
@@ -176,4 +176,4 @@ git push
 - `downloads/위탁공급처_전체_품목별_최저가_통합_2026-12-16.xlsx`
 - `downloads/13대품목_공급처별_최저가_정리_2026-12-16.xlsx`
 
-수집 원본 55,296행에서 품절·가격없음·더미 등 238행을 제외한 55,058행이 실려 있습니다.
+수집 원본 57,962행에서 품절·가격없음·더미 등 335행을 제외한 57,627행이 실려 있습니다.
