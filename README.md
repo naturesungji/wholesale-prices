@@ -1,0 +1,179 @@
+# 위탁판매 도매처 최신 단가 데이터 (wholesale-prices)
+
+자연성지가 위탁판매(드롭배송) 공급처 97곳에서 수집한 상품 단가를 **JSON 으로 바로 불러 쓸 수 있게** 정리한 공개 저장소입니다.
+HTML 프로그램(예: `SELLER_AUTO`)에서 `fetch()` 한 줄로 최신 단가표를 읽어 갈 수 있습니다.
+
+- 자료 기준일: **2026-12-16**
+- 유효 데이터: **55,058행** / 수집 완료 공급처 **97곳** (북마크 134개 중 수집 완료분)
+- 갱신 방식: 새 엑셀이 나오면 아래 [다시 내보내기](#다시-내보내기) 스크립트를 실행해 덮어쓰기
+
+## Raw URL (프로그램에서 바로 불러오기)
+
+| 파일 | 내용 | 크기 | 행 수 |
+|---|---|---|---|
+| [`latest_prices.json`](https://raw.githubusercontent.com/naturesungji/wholesale-prices/main/latest_prices.json) | 전체 유효 단가 | 약 23.4 MB | 55,058 |
+| [`top13_prices.json`](https://raw.githubusercontent.com/naturesungji/wholesale-prices/main/top13_prices.json) | 13대 품목만 (경량) | 약 7.6 MB | 17,802 |
+| [`vendors.json`](https://raw.githubusercontent.com/naturesungji/wholesale-prices/main/vendors.json) | 공급처 목록·요약 | 약 45 KB | 129곳 |
+
+```
+https://raw.githubusercontent.com/naturesungji/wholesale-prices/main/latest_prices.json
+https://raw.githubusercontent.com/naturesungji/wholesale-prices/main/top13_prices.json
+https://raw.githubusercontent.com/naturesungji/wholesale-prices/main/vendors.json
+```
+
+## JSON 스키마
+
+### latest_prices.json / top13_prices.json
+
+```json
+{
+  "updated_at": "2026-12-16T14:28:51+09:00",
+  "source_date": "2026-12-16",
+  "vendor_count": 97,
+  "total_count": 55058,
+  "items": [
+    {
+      "cat": "사과",
+      "rank": 1,
+      "vendor": "프리어드",
+      "platform": "어드민플러스",
+      "name": "★특가★ 햇 부사사과 1kg",
+      "opt": null,
+      "cost": 3700,
+      "ship": 0,
+      "total": 3700,
+      "kg": 1.0,
+      "unit_won": 3700,
+      "tax": "비과세",
+      "cutoff": null,
+      "status": null,
+      "note": "배송비: 무료 / 제주도 : 4,000원 추가 / 도서산간 : 7,000원 추가",
+      "url": "https://rhdnsl2236.adminplus.co.kr/partner/?mod=product&actpage=prt.list"
+    }
+  ]
+}
+```
+
+| 키 | 의미 | 타입 | 비고 |
+|---|---|---|---|
+| `cat` | 대표품목 | string | 예: `사과`, `당근`. 같은 품목끼리 묶여 있음 |
+| `rank` | 순위 | int \| null | 품목 그룹 안에서 **판매중 행만** 매긴 실질합계 오름차순 순위. 품절·판매중단 행은 `null` |
+| `vendor` | 공급처 | string | 도매처(판매처) 이름 |
+| `platform` | 플랫폼 | string | 예: `어드민플러스`, `자체몰`, `발주모아`, `구글시트` |
+| `name` | 품목명 | string | 공급처에 등록된 상품명 원문 |
+| `opt` | 옵션·규격 | string \| null | 예: `10kg`, `1kg 5-8과 내외` |
+| `cost` | 공급가 | int \| null | 원. 부가세 별도 표기 그대로 |
+| `ship` | 배송비 | int \| null | 원. `0`=무료, `null`=미표기·조건부(이때 `total`=공급가만) |
+| `total` | 실질합계 | int \| null | `cost + ship` (확인된 배송비만 반영) |
+| `kg` | 중량 | float \| null | kg 환산값. 중량 표기가 없는 상품은 `null` |
+| `unit_won` | kg당 단가 | int \| null | `total ÷ kg` 반올림. `kg` 가 없으면 `null` |
+| `tax` | 과세·면세 | string \| null | 예: `비과세`, `과세`, `면세` |
+| `cutoff` | 발주마감 | string \| null | 공급처 원문 표기 그대로 (예: `09:30`) |
+| `status` | 상태 | string \| null | `null`=판매중(또는 미표기), 그 외 `품절`·`판매중단` 등 |
+| `note` | 비고 | string \| null | 배송비 조건·상품코드·제외 사유 등 원문 |
+| `url` | 출처URL | string \| null | 해당 공급처 파트너(관리) 페이지 주소 |
+
+### vendors.json
+
+```json
+{
+  "updated_at": "2026-12-16T14:28:51+09:00",
+  "source_date": "2026-12-16",
+  "vendor_count": 129,
+  "collected_count": 97,
+  "rows_used": 55058,
+  "vendors": [
+    {
+      "no": 1,
+      "vendor": "최고집",
+      "platform": "자체몰",
+      "status": "수집완료",
+      "items": 411,
+      "rows": 3126,
+      "min_cost": 2500,
+      "max_cost": 378000,
+      "min_unit": 685,
+      "ship_policy": "전량 무료(제주 +3,000원 · 도서산간 +6,000원 별도)",
+      "tax": "비과세 2537/과세 589",
+      "cutoff": "위탁 09:00 / 센터 10:30",
+      "note": "12-16 로그인 후 상품 엑셀 전체(3,126옵션)로 비로그인 388행 대체 · 위탁발주 가능",
+      "bookmark": "106",
+      "url": "https://partner.choigozip.co.kr/"
+    }
+  ]
+}
+```
+
+`status`가 `수집완료` 가 아닌 공급처(승인대기·계정필요·만료·미지원·참고)도 목록에 남아 있습니다. 단가 행은 `수집완료` 97곳에서만 나옵니다.
+
+| 키 | 의미 |
+|---|---|
+| `no` | 목록 번호 |
+| `vendor` / `platform` / `status` | 공급처 이름 · 플랫폼 · 수집상태 |
+| `items` / `rows` | 수집 품목수 · 수집 행수 |
+| `min_cost` / `max_cost` | 해당 공급처 최저·최고 공급가(원) |
+| `min_unit` | 해당 공급처 최저 kg당 단가(원/kg) |
+| `ship_policy` | 배송비 정책 원문 |
+| `tax` / `cutoff` / `note` | 과세·면세 구성 · 발주마감 · 비고 |
+| `bookmark` | 원본 북마크 번호 |
+| `url` | 파트너(관리) 페이지 주소 |
+
+## 13대 품목
+
+사과 · 당근 · 고구마 · 감자 · 오렌지 · 가지 · 오이 · 애호박 · 부추 · 블루베리 · 시래기 · 멸치 · 진미채
+
+`top13_prices.json` 은 위 13개 `cat` 만 모은 파일입니다(17,802행 / 91곳). 원물·건어물만 담고 즙·잼·칩·김치·젓갈 같은 가공품은 제외했습니다.
+
+## 금액 계산 기준
+
+- **실질합계(`total`) = 공급가(`cost`) + 확인된 배송비(`ship`)**
+- 배송비가 `무료` 면 0원으로 계산, `미표기`·`조건부`·`수량별` 이면 공급가만 반영하고 원문을 `note` 에 남김
+- 품절·판매중단 행은 최저가·kg단가 집계에서 제외 (파일에는 `status` 로 남아 있음)
+- kg당 단가(`unit_won`)는 표기 중량 기준입니다. 중량 표기가 실제와 다른 상품이 일부 있으니 큰 단가 차이는 상품 페이지에서 확인하는 편이 안전합니다.
+
+## 불러오는 예시
+
+```javascript
+// 브라우저(HTML 프로그램)
+const RAW = "https://raw.githubusercontent.com/naturesungji/wholesale-prices/main/top13_prices.json";
+const data = await (await fetch(RAW)).json();
+console.log(data.source_date, data.total_count);
+
+// 품목별 최저가 3개
+const apples = data.items
+  .filter(x => x.cat === "사과" && x.rank !== null)
+  .sort((a, b) => a.rank - b.rank)
+  .slice(0, 3);
+```
+
+```python
+import json, urllib.request
+url = "https://raw.githubusercontent.com/naturesungji/wholesale-prices/main/latest_prices.json"
+with urllib.request.urlopen(url) as r:
+    data = json.load(r)
+```
+
+## 다시 내보내기
+
+원본 엑셀이 갱신되면 저장소 안에서 스크립트를 실행합니다.
+
+```bash
+python3 scripts/export_wholesale_json.py \
+  --master  "downloads/위탁공급처_전체_품목별_최저가_통합_YYYY-MM-DD.xlsx" \
+  --top13   "downloads/13대품목_공급처별_최저가_정리_YYYY-MM-DD.xlsx" \
+  --out     . \
+  --source-date YYYY-MM-DD
+
+git add latest_prices.json top13_prices.json vendors.json
+git commit -m "단가 갱신 YYYY-MM-DD"
+git push
+```
+
+스크립트는 `전체_품목별_최저가순` 시트(전체 행)와 `공급처별_현황_요약` 시트를 읽어 compact JSON(`separators=(',', ':')`, `ensure_ascii=False`)으로 저장합니다. 엑셀 컬럼 이름이 바뀌면 `scripts/export_wholesale_json.py` 의 `ITEM_COLUMNS` / `VENDOR_COLUMNS` 를 맞춰 주면 됩니다.
+
+## 원본
+
+- `downloads/위탁공급처_전체_품목별_최저가_통합_2026-12-16.xlsx`
+- `downloads/13대품목_공급처별_최저가_정리_2026-12-16.xlsx`
+
+수집 원본 55,296행에서 품절·가격없음·더미 등 238행을 제외한 55,058행이 실려 있습니다.
