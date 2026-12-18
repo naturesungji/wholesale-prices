@@ -1,19 +1,19 @@
 # 위탁판매 도매처 최신 단가 데이터 (wholesale-prices)
 
-자연성지가 위탁판매(드롭배송) 공급처 119곳에서 수집한 상품 단가를 **JSON 으로 바로 불러 쓸 수 있게** 정리한 공개 저장소입니다.
+자연성지가 위탁판매(드롭배송) 공급처 123곳에서 수집한 상품 단가를 **JSON 으로 바로 불러 쓸 수 있게** 정리한 공개 저장소입니다.
 HTML 프로그램(예: `SELLER_AUTO`)에서 `fetch()` 한 줄로 최신 단가표를 읽어 갈 수 있습니다.
 
-- 자료 기준일: **2026-12-16**
-- 유효 데이터: **63,339행** / 수집 완료 공급처 **119곳** (북마크 134개 + 누락 구글시트 4곳 + 누락 어드민플러스 1곳 + 발주오라 12곳·어드민플러스 4곳 중 수집 완료분)
+- 자료 기준일: **2026-12-19**
+- 유효 데이터: **62,576행** / 수집 완료 공급처 **123곳** (북마크 134개 + 누락 구글시트 4곳 + 누락 어드민플러스 1곳 + 발주오라 12곳·어드민플러스 4곳 중 수집 완료분)
 - 갱신 방식: 새 엑셀이 나오면 아래 [다시 내보내기](#다시-내보내기) 스크립트를 실행해 덮어쓰기
 
 ## Raw URL (프로그램에서 바로 불러오기)
 
 | 파일 | 내용 | 크기 | 행 수 |
 |---|---|---|---|
-| [`latest_prices.json`](https://raw.githubusercontent.com/naturesungji/wholesale-prices/main/latest_prices.json) | 전체 유효 단가 | 약 27.7 MB | 63,339 |
-| [`top13_prices.json`](https://raw.githubusercontent.com/naturesungji/wholesale-prices/main/top13_prices.json) | 13대 품목만 (경량) | 약 8.7 MB | 19,895 |
-| [`vendors.json`](https://raw.githubusercontent.com/naturesungji/wholesale-prices/main/vendors.json) | 공급처 목록·요약 | 약 59 KB | 142곳 |
+| [`latest_prices.json`](https://raw.githubusercontent.com/naturesungji/wholesale-prices/main/latest_prices.json) | 전체 유효 단가 | 약 28.6 MB | 62,576 |
+| [`top13_prices.json`](https://raw.githubusercontent.com/naturesungji/wholesale-prices/main/top13_prices.json) | 13대 품목만 (경량) | 약 8.9 MB | 19,526 |
+| [`vendors.json`](https://raw.githubusercontent.com/naturesungji/wholesale-prices/main/vendors.json) | 공급처 목록·요약 | 약 66 KB | 142곳 |
 
 ```
 https://raw.githubusercontent.com/naturesungji/wholesale-prices/main/latest_prices.json
