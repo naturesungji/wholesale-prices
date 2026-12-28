@@ -1,19 +1,19 @@
 # 위탁판매 도매처 최신 단가 데이터 (wholesale-prices)
 
-자연성지가 위탁판매(드롭배송) 공급처 123곳에서 수집한 상품 단가를 **JSON 으로 바로 불러 쓸 수 있게** 정리한 공개 저장소입니다.
+자연성지가 위탁판매(드롭배송) 공급처 124곳에서 수집한 상품 단가를 **JSON 으로 바로 불러 쓸 수 있게** 정리한 공개 저장소입니다.
 HTML 프로그램(예: `SELLER_AUTO`)에서 `fetch()` 한 줄로 최신 단가표를 읽어 갈 수 있습니다.
 
-- 자료 기준일: **2026-12-28**
-- 유효 데이터: **62,462행** / 수집 완료 공급처 **123곳** (북마크 134개 + 누락 구글시트 4곳 + 누락 어드민플러스 1곳 + 발주오라 12곳·어드민플러스 4곳 중 수집 완료분)
+- 자료 기준일: **2026-12-28** (18:26 KST 프링스로지스 신규 추가 반영)
+- 유효 데이터: **62,753행** / 수집 완료 공급처 **124곳** (북마크 136개 + 누락 구글시트 4곳 + 누락 어드민플러스 1곳 + 발주오라 12곳·어드민플러스 4곳 중 수집 완료분 · 2026-12-28 프링스로지스 291행 추가)
 - 갱신 방식: 새 엑셀이 나오면 아래 [다시 내보내기](#다시-내보내기) 스크립트를 실행해 덮어쓰기
 
 ## Raw URL (프로그램에서 바로 불러오기)
 
 | 파일 | 내용 | 크기 | 행 수 |
 |---|---|---|---|
-| [`latest_prices.json`](https://raw.githubusercontent.com/naturesungji/wholesale-prices/main/latest_prices.json) | 전체 유효 단가 | 약 28.8 MB | 62,462 |
-| [`top13_prices.json`](https://raw.githubusercontent.com/naturesungji/wholesale-prices/main/top13_prices.json) | 13대 품목만 (경량) | 약 8.9 MB | 19,502 |
-| [`vendors.json`](https://raw.githubusercontent.com/naturesungji/wholesale-prices/main/vendors.json) | 공급처 목록·요약 | 약 88 KB | 142곳 |
+| [`latest_prices.json`](https://raw.githubusercontent.com/naturesungji/wholesale-prices/main/latest_prices.json) | 전체 유효 단가 | 약 29.0 MB | 62,753 |
+| [`top13_prices.json`](https://raw.githubusercontent.com/naturesungji/wholesale-prices/main/top13_prices.json) | 13대 품목만 (경량) | 약 8.9 MB | 19,529 |
+| [`vendors.json`](https://raw.githubusercontent.com/naturesungji/wholesale-prices/main/vendors.json) | 공급처 목록·요약 | 약 90 KB | 144곳(수집완료 124곳) |
 
 ```
 https://raw.githubusercontent.com/naturesungji/wholesale-prices/main/latest_prices.json
@@ -104,7 +104,7 @@ https://raw.githubusercontent.com/naturesungji/wholesale-prices/main/vendors.jso
 }
 ```
 
-`status`가 `수집완료` 가 아닌 공급처(승인대기·계정필요·인증필요·만료·미지원·참고)도 목록에 남아 있습니다. 단가 행은 `수집완료` 119곳에서만 나옵니다.
+`status`가 `수집완료` 가 아닌 공급처(승인대기·계정필요·인증필요·연결필요·만료·미지원·참고·양식·참고)도 목록에 남아 있습니다. 단가 행은 `수집완료` 124곳에서만 나옵니다. `양식·참고`는 인천 삼산동시장 농협 중매인 발주 엑셀처럼 단가가 없는 양식·참고 시트(0행)입니다.
 
 | 키 | 의미 |
 |---|---|
@@ -122,7 +122,7 @@ https://raw.githubusercontent.com/naturesungji/wholesale-prices/main/vendors.jso
 
 사과 · 당근 · 고구마 · 감자 · 오렌지 · 가지 · 오이 · 애호박 · 부추 · 블루베리 · 시래기 · 멸치 · 진미채
 
-`top13_prices.json` 은 위 13개 `cat` 만 모은 파일입니다(19,502행 / 112곳). `cat`(대표품목) 기준으로 잘라낸 것이라 즙·잼·칩 같은 가공품 일부와 중량 표기가 없는 행도 들어 있습니다. kg당 단가로 비교할 때는 `kg != null` 로 걸러 쓰세요. (중량 환산이 가능한 판매중 원물 16,243행을 추린 별도 자료는 `13대품목_공급처별_최저가_정리_2026-12-16.xlsx` 입니다.)
+`top13_prices.json` 은 위 13개 `cat` 만 모은 파일입니다(19,529행 / 113곳). `cat`(대표품목) 기준으로 잘라낸 것이라 즙·잼·칩 같은 가공품 일부와 중량 표기가 없는 행도 들어 있습니다. kg당 단가로 비교할 때는 `kg != null` 로 걸러 쓰세요. (중량 환산이 가능한 판매중 원물 16,243행을 추린 별도 자료는 `13대품목_공급처별_최저가_정리_2026-12-16.xlsx` 입니다.)
 
 ## 금액 계산 기준
 
@@ -173,6 +173,8 @@ git push
 
 ## 원본
 
+- **2026-12-28 18:26 프링스로지스 신규 추가**: `frinxlogis.com/portal/catalog` 상품리스트 엑셀 61개 상품·291개 옵션(판매중 195·품절 96, 제외 0) — 플랫폼 `자체몰(발주정산마스터)`, 무료배송 158·유료 44·배송비 미확정 89행, 과세 139·면세 152. 같은 날 북마크 136곳 기준으로 `인천 삼산동시장 농협 중매인-발주엑셀`(단가 없는 발주서 양식, `양식·참고` 0행)을 참고로 등록하고 `바른상회` 북마크 44번을 반영했습니다(기존 48행 유지).
+- `downloads/위탁공급처_전체_품목별_최저가_통합_2026-12-28.xlsx` · `downloads/13대품목_공급처별_최저가_정리_2026-12-28.xlsx`
 - `downloads/위탁공급처_전체_품목별_최저가_통합_2026-12-16.xlsx`
 - `downloads/13대품목_공급처별_최저가_정리_2026-12-16.xlsx`
 
